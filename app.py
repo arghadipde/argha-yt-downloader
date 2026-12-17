@@ -5,7 +5,7 @@ from flask_cors import CORS
 import yt_dlp
 
 app = Flask(__name__)
-CORS(app)  # Netlify থেকে আসা রিকোয়েস্ট Allow করার জন্য
+CORS(app)  # Netlify বা GitHub Pages থেকে আসা রিকোয়েস্ট Allow করার জন্য
 
 @app.route("/", methods=["GET"])
 def home():
@@ -45,6 +45,11 @@ def download_media():
                 "quiet": True,
                 "noplaylist": True,
             }
+
+        # Render Secret File-এর path চেক করে cookies add করা
+        cookie_path = "/etc/secrets/cookies.txt"
+        if os.path.exists(cookie_path):
+            ydl_opts["cookiefile"] = cookie_path
 
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(url, download=True)
