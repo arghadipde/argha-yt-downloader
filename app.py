@@ -51,6 +51,14 @@ def download_media():
         if os.path.exists(cookie_path):
             ydl_opts["cookiefile"] = cookie_path
 
+        # Node.js JS runtime & YouTube extractor args
+        ydl_opts["extractor_args"] = {
+            "youtube": {
+                "player_client": ["web", "android"]
+            }
+        }
+        ydl_opts["js_runtimes"] = {"node": {}}
+
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(url, download=True)
             filename = ydl.prepare_filename(info)
