@@ -640,7 +640,7 @@
         <div class="brand">
             <img class="logo" src="https://i.ibb.co/Kch7BTPc/file-00000000528481f48fac24c9d60d060e.png" alt="Argha Logo">
             <h1>Argha YT Details & Download</h1>
-            <p class="tagline">ভিডিও ডিটেইলস দেখুন ও সরাসরি ডাউনলোড করুন — কোনো রিডাইরেক্ট ছাড়াই</p>
+            <p class="tagline">ভিডিও ডিটেইলস দেখুন ও সরাসরি ডাউনলোড করুন — কোনো রিডাইরেক্ট ছাড়াই</p>
         </div>
 
         <div class="input-group">
@@ -731,8 +731,8 @@
     </div>
 
     <script>
-        // নিজের Cobalt instance অথবা Render/Railway Node.js ব্যাকএন্ড URL এখানে বসাও
-        const DOWNLOAD_API_URL = "https://argha-yt-downloader.onrender.com";
+        // তোমার Render ব্যাকএন্ড URL
+        const BACKEND_URL = "https://argha-yt-downloader.onrender.com";
 
         let currentThumbUrl = "";
         let currentVideoTitle = "video";
@@ -850,7 +850,7 @@
             }
         }
 
-        // Direct API Download (No Redirect)
+        // Direct Render Backend Download (No Redirect)
         async function startDirectDownload(format) {
             const videoUrl = document.getElementById('videoLink').innerText.trim();
             const statusEl = document.getElementById('dlStatus');
@@ -865,54 +865,41 @@
 
             errorMsg.innerText = '';
             const msg = format === 'mp3'
-                ? '🎵 অডিও লিংক তৈরি হচ্ছে, অপেক্ষা করুন...'
-                : '🎬 ভিডিও লিংক তৈরি হচ্ছে, অপেক্ষা করুন...';
+                ? '🎵 অডিও তৈরি হচ্ছে... (প্রথমবার সার্ভার জাগতে ৩০-৫০ সেকেন্ড লাগতে পারে)'
+                : '🎬 ভিডিও তৈরি হচ্ছে... (প্রথমবার সার্ভার জাগতে ৩০-৫০ সেকেন্ড লাগতে পারে)';
             statusEl.innerText = msg;
 
             showLoader(true, msg);
 
             try {
-                const response = await fetch(DOWNLOAD_API_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        url: videoUrl,
-                        downloadMode: format === 'mp3' ? 'audio' : 'auto',
-                        audioFormat: 'mp3',
-                        videoQuality: '720'
-                    })
-                });
+                const downloadEndpoint = `${BACKEND_URL}/download?url=${encodeURIComponent(videoUrl)}&type=${format}`;
+                const response = await fetch(downloadEndpoint);
 
-                const data = await response.json();
-
-                if (!response.ok || data.status === 'error') {
-                    throw new Error(data.error?.code || 'API থেকে লিংক পাওয়া যায়নি।');
+                if (!response.ok) {
+                    throw new Error('সার্ভার থেকে ফাইল আনা যায়নি।');
                 }
 
-                if (data.url) {
-                    spinner.classList.add('done');
-                    loaderStatus.innerText = '✅ ডাউনলোড শুরু হচ্ছে!';
-                    statusEl.innerText = '✅ ডাউনলোড শুরু হয়েছে!';
+                const blob = await response.blob();
+                const blobUrl = window.URL.createObjectURL(blob);
 
-                    const a = document.createElement('a');
-                    a.href = data.url;
-                    a.download = `${currentVideoTitle}.${format}`;
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
+                spinner.classList.add('done');
+                loaderStatus.innerText = '✅ ডাউনলোড শুরু হচ্ছে!';
+                statusEl.innerText = '✅ ডাউনলোড সম্পন্ন হয়েছে!';
 
-                    setTimeout(() => showLoader(false), 600);
-                } else {
-                    throw new Error('ডাউনলোড লিংক পাওয়া যায়নি।');
-                }
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = `${currentVideoTitle}.${format}`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+
+                window.URL.revokeObjectURL(blobUrl);
+                setTimeout(() => showLoader(false), 600);
 
             } catch (err) {
                 showLoader(false);
-                statusEl.innerText = '❌ ডাউনলোড ব্যর্থ হয়েছে।';
-                errorMsg.innerText = 'API ব্যস্ত বা ব্লক করা আছে। দয়া করে নিজের ব্যাকএন্ড URL বা RapidAPI কি ব্যবহার করুন।';
+                statusEl.innerText = '❌ ডাউনলোড ব্যর্থ হয়েছে।';
+                errorMsg.innerText = 'ব্যাকএন্ড সার্ভার সাড়া দিচ্ছে না বা ভিডিওটি সীমাবদ্ধ।';
                 console.error(err);
             }
         }
