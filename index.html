@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Argha YT Details & Download</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-1: #05070d;
+            --bg-2: #0d1526;
+            --panel: #101a2e;
+            --panel-2: #0a1220;
+            --border: #22314d;
+            --accent: #ff2952;
+            --accent-2: #38bdf8;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 70%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 16px;
+        }
+
+        .container {
+            background: linear-gradient(180deg, var(--panel), var(--panel-2));
+            width: 100%;
+            max-width: 720px;
+            padding: 32px 28px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .brand img.logo {
+            width: 160px;
+            height: auto;
+            background: transparent;
+            filter: drop-shadow(0 6px 18px rgba(255, 41, 82, 0.35));
+        }
+
+        .brand h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            background: linear-gradient(90deg, #fff, var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .brand p.tagline {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-1);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input[type="text"]::placeholder {
+            color: #5b6b85;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 41, 82, 0.18);
+        }
+
+        /* =========================================================
+           SHINY BUTTON ANIMATION
+           ========================================================= */
+        @property --gradient-angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        @property --gradient-angle-offset {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        @property --gradient-percent {
+            syntax: "<percentage>";
+            initial-value: 5%;
+            inherits: false;
+        }
+
+        @property --gradient-shine {
+            syntax: "<color>";
+            initial-value: white;
+            inherits: false;
+        }
+
+        .shiny-cta {
+            --shiny-cta-bg: #070b14;
+            --shiny-cta-bg-subtle: #18233a;
+            --shiny-cta-fg: #ffffff;
+            --shiny-cta-highlight: #ff2952;
+            --shiny-cta-highlight-subtle: #ff8fa3;
+            --animation: gradient-angle linear infinite;
+            --duration: 3s;
+            --shadow-size: 2px;
+            --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
+
+            isolation: isolate;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            outline-offset: 4px;
+            padding: 13px 28px;
+            font-size: 14.5px;
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            color: var(--shiny-cta-fg);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+                conic-gradient(
+                    from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+                    transparent,
+                    var(--shiny-cta-highlight) var(--gradient-percent),
+                    var(--gradient-shine) calc(var(--gradient-percent) * 2),
+                    var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
+                    transparent calc(var(--gradient-percent) * 4)
+                ) border-box;
+            box-shadow: inset 0 0 0 1px var(--shiny-cta-bg-subtle);
+            transition: var(--transition);
+            transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine, transform;
+        }
+
+        .shiny-blue {
+            --shiny-cta-highlight: #38bdf8;
+            --shiny-cta-highlight-subtle: #bae6fd;
+        }
+        .shiny-green {
+            --shiny-cta-highlight: #22c55e;
+            --shiny-cta-highlight-subtle: #86efac;
+        }
+        .shiny-purple {
+            --shiny-cta-highlight: #a855f7;
+            --shiny-cta-highlight-subtle: #d8b4fe;
+        }
+
+        .shiny-cta::before,
+        .shiny-cta::after,
+        .shiny-cta span::before {
+            content: "";
+            pointer-events: none;
+            position: absolute;
+            inset-inline-start: 50%;
+            inset-block-start: 50%;
+            translate: -50% -50%;
+            z-index: -1;
+        }
+
+        .shiny-cta:active {
+            translate: 0 1px;
+        }
+
+        .shiny-cta::before {
+            --size: calc(100% - var(--shadow-size) * 3);
+            --position: 2px;
+            --space: calc(var(--position) * 2);
+            width: var(--size);
+            height: var(--size);
+            background: radial-gradient(
+                circle at var(--position) var(--position),
+                white calc(var(--position) / 4),
+                transparent 0
+            ) padding-box;
+            background-size: var(--space) var(--space);
+            background-repeat: space;
+            mask-image: conic-gradient(
+                from calc(var(--gradient-angle) + 45deg),
+                black,
+                transparent 10% 90%,
+                black
+            );
+            -webkit-mask-image: conic-gradient(
+                from calc(var(--gradient-angle) + 45deg),
+                black,
+                transparent 10% 90%,
+                black
+            );
+            border-radius: inherit;
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        .shiny-cta::after {
+            --animation: shimmer linear infinite;
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(
+                -50deg,
+                transparent,
+                var(--shiny-cta-highlight),
+                transparent
+            );
+            mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+            -webkit-mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+            opacity: 0.55;
+        }
+
+        .shiny-cta span {
+            z-index: 1;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .shiny-cta span::before {
+            --size: calc(100% + 1rem);
+            width: var(--size);
+            height: var(--size);
+            box-shadow: inset 0 -1ex 2rem 4px var(--shiny-cta-highlight);
+            opacity: 0;
+            transition: opacity var(--transition);
+            animation: calc(var(--duration) * 1.5) breathe linear infinite;
+        }
+
+        .shiny-cta,
+        .shiny-cta::before,
+        .shiny-cta::after {
+            animation: var(--animation) var(--duration),
+                var(--animation) calc(var(--duration) / 0.4) reverse paused;
+            animation-composition: add;
+        }
+
+        .shiny-cta:is(:hover, :focus-visible) {
+            --gradient-percent: 20%;
+            --gradient-angle-offset: 95deg;
+            --gradient-shine: var(--shiny-cta-highlight-subtle);
+        }
+
+        .shiny-cta:is(:hover, :focus-visible),
+        .shiny-cta:is(:hover, :focus-visible)::before,
+        .shiny-cta:is(:hover, :focus-visible)::after {
+            animation-play-state: running;
+        }
+
+        .shiny-cta:is(:hover, :focus-visible) span::before {
+            opacity: 1;
+        }
+
+        @keyframes gradient-angle {
+            to { --gradient-angle: 360deg; }
+        }
+        @keyframes shimmer {
+            to { rotate: 360deg; }
+        }
+        @keyframes breathe {
+            from, to { scale: 1; }
+            50% { scale: 1.2; }
+        }
+
+        /* =========================================================
+           XEVRION LOADER SET
+           ========================================================= */
+        #loader-box {
+            display: none;
+            margin: 26px 0 8px;
+            padding: 26px 20px;
+            background: rgba(5, 7, 13, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .loader-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .loader-spin {
+            width: 32px;
+            height: 32px;
+            color: var(--accent-2);
+            animation: loader-spin 700ms linear infinite;
+        }
+        @keyframes loader-spin { to { rotate: 360deg; } }
+
+        .spinner-wrap {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+        }
+        .spinner-wrap svg {
+            grid-column-start: 1;
+            grid-row-start: 1;
+            width: 32px;
+            height: 32px;
+        }
+        .spinner-wrap.done .loader-spin {
+            animation-play-state: paused;
+        }
+        .spinner-arc {
+            stroke-dasharray: 14 56.5;
+            transition: stroke-dasharray 260ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .spinner-wrap.done .spinner-arc {
+            stroke-dasharray: 56.5 56.5;
+            stroke: #22c55e;
+        }
+        .spinner-check {
+            stroke-dasharray: 1 1;
+            stroke-dashoffset: 1;
+            color: #22c55e;
+            transition: stroke-dashoffset 240ms cubic-bezier(0.23, 1, 0.32, 1) 150ms;
+        }
+        .spinner-wrap.done .spinner-check {
+            stroke-dashoffset: 0;
+        }
+
+        .pulse-dots {
+            position: relative;
+            height: 10px;
+            width: 38px;
+        }
+        .loader-hop-x {
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: loader-hop-x 1.5s infinite;
+        }
+        .loader-hop-y {
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--text);
+            animation: loader-hop-y 1.5s infinite;
+        }
+        @keyframes loader-hop-x {
+            0% { translate: 0 0; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+            20%, 33.3% { translate: 14px 0; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+            53.3%, 66.7% { translate: 28px 0; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+            86.7%, 100% { translate: 0 0; }
+        }
+        @keyframes loader-hop-y {
+            0%, 66.7% { translate: 0 0; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+            76.7% { translate: 0 -9px; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+            86.7%, 100% { translate: 0 0; }
+        }
+
+        .bar-track {
+            height: 4px;
+            width: 180px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: rgba(241, 245, 249, 0.12);
+        }
+        .loader-worm {
+            display: block;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            animation: loader-worm 1.4s infinite;
+        }
+        @keyframes loader-worm {
+            0% { clip-path: inset(0 100% 0 0 round 999px); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+            45% { clip-path: inset(0 30% 0 0 round 999px); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+            100% { clip-path: inset(0 0 0 100% round 999px); }
+        }
+
+        .skeleton-preview {
+            width: 100%;
+            max-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .loader-bone {
+            position: relative;
+            overflow: hidden;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(241, 245, 249, 0.1);
+        }
+        .loader-bone.short { width: 65%; }
+        .loader-bone::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+            translate: -100% 0;
+            animation: loader-shimmer 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        }
+        @keyframes loader-shimmer { 70%, 100% { translate: 100% 0; } }
+
+        #loader-status-text {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        @keyframes loader-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .loader-spin, .loader-hop-x, .loader-worm, .loader-bone {
+                animation: loader-pulse 1.6s ease-in-out infinite;
+                clip-path: none;
+            }
+            .loader-hop-y { animation: none; }
+            .loader-bone::after { display: none; }
+        }
+
+        /* =========================================================
+           RESULTS SECTION
+           ========================================================= */
+        #result-box {
+            display: none;
+            margin-top: 24px;
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .thumbnail-container {
+            position: relative;
+            cursor: pointer;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+            transition: 0.25s;
+        }
+
+        .thumbnail-container:hover {
+            border-color: var(--accent);
+        }
+
+        .thumbnail-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .thumbnail-container:hover img {
+            transform: scale(1.02);
+        }
+
+        .overlay-text {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(2px);
+            color: var(--accent-2);
+            padding: 9px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .details-group {
+            background: var(--bg-1);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .details-group p {
+            margin-bottom: 10px;
+            line-height: 1.55;
+        }
+
+        .details-group strong {
+            color: var(--text-dim);
+            font-weight: 600;
+        }
+
+        .details-group a {
+            color: var(--accent-2);
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .details-group a:hover {
+            text-decoration: underline;
+        }
+
+        .thumb-url-box {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: var(--panel);
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            border: 1px dashed var(--border);
+        }
+
+        .thumb-url-box span {
+            flex: 1;
+            font-size: 12px;
+            color: #fbcfe8;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: var(--border);
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #34455f;
+        }
+
+        .download-box {
+            background: var(--bg-1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .download-box h3 {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .download-hint {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-top: 14px;
+            line-height: 1.5;
+        }
+
+        .download-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .video-player {
+            width: 100%;
+            height: 315px;
+            border-radius: 12px;
+            border: none;
+            margin-top: 4px;
+        }
+
+        .error {
+            color: #f87171;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        footer.credit {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 11.5px;
+            color: #48586f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="brand">
+            <img class="logo" src="https://i.ibb.co/Kch7BTPc/file-00000000528481f48fac24c9d60d060e.png" alt="Argha Logo">
+            <h1>Argha YT Details & Download</h1>
+            <p class="tagline">ভিডিও ডিটেইলস দেখুন ও সরাসরি ডাউনলোড করুন — কোনো রিডাইরেক্ট ছাড়াই</p>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="ytUrl" placeholder="YouTube Video বা Shorts লিংক দিন..." autocomplete="off">
+            <button class="shiny-cta" onclick="fetchYouTubeDetails()">
+                <span>🔍 খুঁজুন</span>
+            </button>
+        </div>
+
+        <p id="errorMsg" class="error"></p>
+
+        <!-- Xevrion Loader UI -->
+        <div id="loader-box" role="status" aria-live="polite">
+            <div class="loader-row">
+                <div class="spinner-wrap" id="loaderSpinner">
+                    <svg viewBox="0 0 24 24" class="loader-spin" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" opacity="0.18"></circle>
+                        <circle cx="12" cy="12" r="9" stroke-linecap="round" class="spinner-arc"></circle>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m8.25 12.25 2.5 2.5 5-5.5" pathLength="1" class="spinner-check"></path>
+                    </svg>
+                </div>
+
+                <div class="pulse-dots" aria-hidden="true">
+                    <span class="loader-hop-x" style="animation-delay: 0s; translate: 0px 0;">
+                        <span class="loader-hop-y" style="animation-delay: 0s;"></span>
+                    </span>
+                    <span class="loader-hop-x" style="animation-delay: -0.5s; translate: 14px 0;">
+                        <span class="loader-hop-y" style="animation-delay: -0.5s;"></span>
+                    </span>
+                    <span class="loader-hop-x" style="animation-delay: -1s; translate: 28px 0;">
+                        <span class="loader-hop-y" style="animation-delay: -1s;"></span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="bar-track" aria-hidden="true">
+                <span class="loader-worm" id="loaderWorm"></span>
+            </div>
+
+            <div class="skeleton-preview" aria-hidden="true">
+                <div class="loader-bone"></div>
+                <div class="loader-bone short"></div>
+            </div>
+
+            <span id="loader-status-text">ভিডিওর তথ্য আনা হচ্ছে...</span>
+        </div>
+
+        <div id="result-box">
+            <div class="thumbnail-container" id="thumbContainer" title="থাম্বনেইল লিংক দেখতে ও ওপেন করতে ক্লিক করুন">
+                <img id="videoThumb" src="" alt="Thumbnail" crossorigin="anonymous">
+                <div class="overlay-text">🔗 থাম্বনেইলে ক্লিক করুন URL কপি ও দেখতে</div>
+            </div>
+
+            <div class="download-box">
+                <h3>ডাউনলোড অপশন</h3>
+                <div class="download-actions">
+                    <button onclick="startDirectDownload('mp4')" class="shiny-cta shiny-blue" id="btnVideo1">
+                        <span>🎬 Video MP4</span>
+                    </button>
+                    <button onclick="startDirectDownload('mp3')" class="shiny-cta shiny-green" id="btnAudio1">
+                        <span>🎵 Audio MP3</span>
+                    </button>
+                    <button onclick="downloadThumbnailDirect()" class="shiny-cta shiny-purple">
+                        <span>🖼️ Save Thumbnail</span>
+                    </button>
+                </div>
+                <p class="download-hint" id="dlStatus">বাটনে ক্লিক করলে সরাসরি ডাউনলোড শুরু হবে (কোনো রিডাইরেক্ট হবে না)।</p>
+            </div>
+
+            <div class="details-group">
+                <p><strong>Title:</strong> <span id="videoTitle" style="color: #fff; font-weight: 500;"></span></p>
+                <p><strong>Channel:</strong> <a id="authorLink" href="#" target="_blank"></a></p>
+                <p><strong>Video ID:</strong> <span id="videoId" style="color: var(--accent-2);"></span></p>
+                <p><strong>Direct Link:</strong> <a id="videoLink" href="#" target="_blank"></a></p>
+
+                <div class="thumb-url-box">
+                    <span><strong>Thumbnail URL:</strong> <span id="thumbUrlText"></span></span>
+                    <button class="copy-btn" onclick="copyThumbUrl()">Copy Link</button>
+                </div>
+            </div>
+
+            <iframe id="videoPlayer" class="video-player" src="" allowfullscreen></iframe>
+        </div>
+
+        <footer class="credit">Argha YT Details & Download</footer>
+    </div>
+
+    <script>
+        // নিজের Cobalt instance অথবা Render/Railway Node.js ব্যাকএন্ড URL এখানে বসাও
+        const DOWNLOAD_API_URL = "https://api.cobalt.tools/";
+
+        let currentThumbUrl = "";
+        let currentVideoTitle = "video";
+
+        document.getElementById('ytUrl').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') fetchYouTubeDetails();
+        });
+
+        function extractVideoId(url) {
+            const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=|shorts\/)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regex);
+            return (match && match[1]) ? match[1] : null;
+        }
+
+        function sanitizeFileName(name) {
+            return name.replace(/[^a-zA-Z0-9_\-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+        }
+
+        function showLoader(isLoading, message = 'ভিডিওর তথ্য আনা হচ্ছে...') {
+            const loaderBox = document.getElementById('loader-box');
+            const spinner = document.getElementById('loaderSpinner');
+            const statusText = document.getElementById('loader-status-text');
+
+            if (isLoading) {
+                spinner.classList.remove('done');
+                statusText.innerText = message;
+                loaderBox.style.display = 'flex';
+            } else {
+                loaderBox.style.display = 'none';
+            }
+        }
+
+        async function fetchYouTubeDetails() {
+            const input = document.getElementById('ytUrl').value.trim();
+            const errorMsg = document.getElementById('errorMsg');
+            const resultBox = document.getElementById('result-box');
+            const spinner = document.getElementById('loaderSpinner');
+            const statusText = document.getElementById('loader-status-text');
+            const dlStatus = document.getElementById('dlStatus');
+
+            errorMsg.innerText = '';
+            resultBox.style.display = 'none';
+            dlStatus.innerText = 'বাটনে ক্লিক করলে সরাসরি ডাউনলোড শুরু হবে (কোনো রিডাইরেক্ট হবে না)।';
+
+            if (!input) {
+                errorMsg.innerText = 'অনুগ্রহ করে একটি YouTube লিংক দিন!';
+                return;
+            }
+
+            const videoId = extractVideoId(input);
+
+            if (!videoId) {
+                errorMsg.innerText = 'সঠিক YouTube লিংক পাওয়া যায়নি।';
+                return;
+            }
+
+            showLoader(true, 'ভিডিওর তথ্য আনা হচ্ছে...');
+
+            const cleanVideoUrl = `https://www.youtube.com/watch?v=${videoId}`;
+            currentThumbUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+            const hqThumbUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+
+            try {
+                const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(cleanVideoUrl)}&format=json`;
+                const [response] = await Promise.all([
+                    fetch(oembedUrl),
+                    new Promise(r => setTimeout(r, 650))
+                ]);
+
+                if (!response.ok) throw new Error('Failed to load video details');
+
+                const data = await response.json();
+
+                spinner.classList.add('done');
+                statusText.innerText = 'সম্পন্ন হয়েছে!';
+
+                document.getElementById('videoTitle').innerText = data.title;
+                currentVideoTitle = sanitizeFileName(data.title || 'video');
+
+                const authorLink = document.getElementById('authorLink');
+                authorLink.innerText = data.author_name;
+                authorLink.href = data.author_url;
+
+                document.getElementById('videoId').innerText = videoId;
+
+                const videoLink = document.getElementById('videoLink');
+                videoLink.innerText = cleanVideoUrl;
+                videoLink.href = cleanVideoUrl;
+
+                const thumbImg = document.getElementById('videoThumb');
+                thumbImg.src = currentThumbUrl;
+                thumbImg.onerror = function() {
+                    this.src = hqThumbUrl;
+                    currentThumbUrl = hqThumbUrl;
+                    document.getElementById('thumbUrlText').innerText = hqThumbUrl;
+                };
+
+                const thumbContainer = document.getElementById('thumbContainer');
+                thumbContainer.onclick = function() {
+                    alert("Thumbnail URL:\n" + currentThumbUrl);
+                    window.open(currentThumbUrl, '_blank');
+                };
+
+                document.getElementById('thumbUrlText').innerText = currentThumbUrl;
+                document.getElementById('videoPlayer').src = `https://www.youtube.com/embed/${videoId}`;
+
+                setTimeout(() => {
+                    showLoader(false);
+                    resultBox.style.display = 'block';
+                }, 420);
+
+            } catch (err) {
+                showLoader(false);
+                errorMsg.innerText = 'ভিডিওর বিস্তারিত আনা যায়নি। ভিডিওটি সীমাবদ্ধ বা ইন্টারনেট সমস্যা হতে পারে।';
+            }
+        }
+
+        // Direct API Download (No Redirect)
+        async function startDirectDownload(format) {
+            const videoUrl = document.getElementById('videoLink').innerText.trim();
+            const statusEl = document.getElementById('dlStatus');
+            const errorMsg = document.getElementById('errorMsg');
+            const spinner = document.getElementById('loaderSpinner');
+            const loaderStatus = document.getElementById('loader-status-text');
+
+            if (!videoUrl) {
+                errorMsg.innerText = 'আগে একটি YouTube লিংক সার্চ করুন!';
+                return;
+            }
+
+            errorMsg.innerText = '';
+            const msg = format === 'mp3'
+                ? '🎵 অডিও লিংক তৈরি হচ্ছে, অপেক্ষা করুন...'
+                : '🎬 ভিডিও লিংক তৈরি হচ্ছে, অপেক্ষা করুন...';
+            statusEl.innerText = msg;
+
+            showLoader(true, msg);
+
+            try {
+                const response = await fetch(DOWNLOAD_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        url: videoUrl,
+                        downloadMode: format === 'mp3' ? 'audio' : 'auto',
+                        audioFormat: 'mp3',
+                        videoQuality: '720'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || data.status === 'error') {
+                    throw new Error(data.error?.code || 'API থেকে লিংক পাওয়া যায়নি।');
+                }
+
+                if (data.url) {
+                    spinner.classList.add('done');
+                    loaderStatus.innerText = '✅ ডাউনলোড শুরু হচ্ছে!';
+                    statusEl.innerText = '✅ ডাউনলোড শুরু হয়েছে!';
+
+                    const a = document.createElement('a');
+                    a.href = data.url;
+                    a.download = `${currentVideoTitle}.${format}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+
+                    setTimeout(() => showLoader(false), 600);
+                } else {
+                    throw new Error('ডাউনলোড লিংক পাওয়া যায়নি।');
+                }
+
+            } catch (err) {
+                showLoader(false);
+                statusEl.innerText = '❌ ডাউনলোড ব্যর্থ হয়েছে।';
+                errorMsg.innerText = 'API ব্যস্ত বা ব্লক করা আছে। দয়া করে নিজের ব্যাকএন্ড URL বা RapidAPI কি ব্যবহার করুন।';
+                console.error(err);
+            }
+        }
+
+        function downloadThumbnailDirect() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const newImg = new Image();
+            newImg.crossOrigin = "anonymous";
+            newImg.src = currentThumbUrl;
+
+            newImg.onload = function() {
+                canvas.width = newImg.naturalWidth || 1280;
+                canvas.height = newImg.naturalHeight || 720;
+                ctx.drawImage(newImg, 0, 0);
+                const a = document.createElement('a');
+                a.download = `Argha_Tube_${currentVideoTitle}.jpg`;
+                a.href = canvas.toDataURL('image/jpeg');
+                a.click();
+            };
+
+            newImg.onerror = function() {
+                window.open(currentThumbUrl, '_blank');
+            };
+        }
+
+        function copyThumbUrl() {
+            navigator.clipboard.writeText(currentThumbUrl).then(() => {
+                alert('Thumbnail URL কপি করা হয়েছে!');
+            }).catch(() => {
+                alert('কপি ব্যর্থ হয়েছে!');
+            });
+        }
+    </script>
+</body>
+</html>
