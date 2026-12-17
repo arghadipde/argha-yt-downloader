@@ -1,12 +1,12 @@
 FROM python:3.11-slim
 
-# ffmpeg ইনস্টল করা (অডিও MP3 কনভার্ট ও ভিডিও মার্জের জন্য)
-RUN apt-get update && apt-get install -y ffmpeg && rm -rf /var/lib/apt/lists/*
+# ffmpeg ebong nodejs (YouTube JS challenge solve korar jonno) install kora
+RUN apt-get update && apt-get install -y ffmpeg nodejs && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -U -r requirements.txt
 
 COPY . .
 
